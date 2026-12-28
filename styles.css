@@ -450,3 +450,138 @@ a { color: inherit; }
   .sim .preset { min-height: 42px; }
 }
 .win-tag { max-width: calc(100% - 20px); }
+
+/* =========================================================
+   Acabamento refinado: tipografia mais fina, cantos e sombras
+   consistentes, etiquetas de vidro, topo do celular com a foto
+   se fundindo no azul.
+   ========================================================= */
+:root { --r: 12px; --r-sm: 8px; --ease: cubic-bezier(.2,.7,.2,1); }
+body { font-feature-settings: "kern", "liga", "tnum" 0; text-rendering: optimizeLegibility; }
+h1, h2 { font-weight: 750; letter-spacing: -0.028em; }
+h3 { font-weight: 700; letter-spacing: -0.018em; }
+::selection { background: var(--sun); color: var(--blue-950); }
+
+/* botões */
+.btn { border-radius: 10px; font-weight: 650; letter-spacing: -0.005em; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s; }
+.btn svg { flex: none; }
+.btn-sun, .btn-primary { background: linear-gradient(180deg, #ffc61f, var(--sun)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 20px -10px rgba(245,184,0,.75); }
+.btn-sun:hover, .btn-primary:hover { background: linear-gradient(180deg, #ffd04a, #ffc010); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 12px 26px -10px rgba(245,184,0,.8); }
+.btn-ink { box-shadow: 0 8px 20px -12px rgba(17,32,58,.8); }
+.btn-ink:hover, .btn-line:hover { transform: translateY(-1px); }
+.btn-line { border-width: 1.5px; }
+.link-arrow::after { display: inline-block; transition: transform .2s var(--ease); }
+.link-arrow:hover::after { transform: translateX(3px); }
+
+/* header */
+.header { border-top-width: 3px; background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
+.header.scrolled { border-bottom-color: transparent; box-shadow: 0 1px 0 rgba(17,32,58,.06), 0 10px 30px -18px rgba(17,32,58,.35); }
+.brand-name { font-weight: 800; letter-spacing: -0.035em; }
+.header-phone { border-width: 1.5px; border-radius: 999px; padding: 9px 18px; }
+.nav a { font-weight: 550; }
+
+/* topo */
+.hero { position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,184,0,.5), transparent); }
+.hero-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.hero h1 { line-height: 1.02; }
+.hero-lead { line-height: 1.6; }
+.hero-facts { border-top: 0; margin-top: 40px; padding: 4px 0 0; }
+.hero-facts dt { font-size: .68rem; letter-spacing: .14em; }
+.hero-photo::before { width: 4px; }
+.hero-photo figcaption { border-radius: 999px; padding: 6px 12px; background: rgba(12,23,38,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.14); }
+
+/* títulos de seção */
+.head-row h2 { line-height: 1.02; }
+.head-row p { line-height: 1.6; }
+
+/* galeria */
+.work { border-radius: var(--r); box-shadow: 0 18px 40px -24px rgba(0,0,0,.7); }
+.gallery-tag { border-radius: 999px; padding: 5px 10px; background: rgba(12,23,38,.5); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); letter-spacing: .08em; font-size: .64rem; }
+.work .gallery-cap { font-weight: 650; letter-spacing: -0.01em; background: linear-gradient(180deg, transparent, rgba(6,12,22,.88)); }
+.gallery-item img { transition: transform .7s var(--ease); }
+.gallery-item:hover img { transform: scale(1.04); }
+.work-nav { box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); }
+
+/* serviços */
+.svc-col { border-radius: var(--r); padding: 12px 12px 26px; box-shadow: 0 1px 0 rgba(17,32,58,.05), 0 24px 50px -32px rgba(17,32,58,.45); border: 1px solid rgba(17,32,58,.06); }
+.svc-img { border-radius: var(--r-sm); }
+.svc-num { font-size: .72rem; letter-spacing: .16em; color: var(--blue-400); }
+.svc-col h3 { font-size: 1.6rem; }
+.svc-list { border-top-width: 1px; border-top-color: rgba(17,32,58,.22); }
+.svc-list li { border-bottom-color: rgba(17,32,58,.08); padding: 14px 0; }
+.svc-list b { font-weight: 650; }
+.svc-pair i, .svc-pair i:nth-of-type(2) { border-radius: 999px; padding: 4px 10px; font-size: .64rem; letter-spacing: .1em; }
+.win-tag { border-radius: 999px; padding: 5px 11px; }
+
+/* faixa amarela */
+.band-sun { background: linear-gradient(100deg, #ffc61f, var(--sun) 60%, #f0ad00); }
+.band-tints i { border-radius: 6px; }
+.band-sun .btn-ink { border-radius: 999px; padding-inline: 24px; }
+
+/* ferramentas: cantos iguais ao resto */
+.section-tool .sim-stage, .section-tool .sim-group, .section-tool .sim-summary, .section-tool .eletro-stage, .section-tool .cmp { border-radius: var(--r); }
+
+/* loja */
+.loja-photo img, .loja-photo::before { border-radius: var(--r); }
+.loja-list { border-top-width: 1px; border-top-color: rgba(17,32,58,.22); }
+.loja-list div { border-bottom-color: rgba(17,32,58,.08); }
+.loja-list dt { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; padding-top: 4px; }
+.loja-indique { border-radius: 0 var(--r-sm) var(--r-sm) 0; border-left-width: 3px; }
+
+/* avaliações */
+.review { border-radius: var(--r); border-top: 0; background: #fff; border: 1px solid rgba(17,32,58,.08); box-shadow: 0 20px 44px -30px rgba(17,32,58,.45); }
+.review:nth-child(n) { border-top: 0; }
+.review::before { font-size: 3.6rem; top: 6px; opacity: .9; }
+.review blockquote { font-weight: 550; font-size: 1rem; line-height: 1.55; }
+.review figcaption { border-top-color: rgba(17,32,58,.08); }
+
+/* dúvidas */
+.faq { border-top-width: 1px; border-top-color: rgba(17,32,58,.22); }
+.faq summary { font-weight: 650; transition: color .2s; }
+.faq summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-70%) rotate(45deg); transition: transform .25s var(--ease); right: 8px; }
+.faq details[open] summary::after { content: ""; transform: translateY(-30%) rotate(-135deg); }
+
+/* rodapé */
+.footer-call { font-weight: 750; }
+.footer-top .btn { border-radius: 999px; padding-inline: 28px; }
+
+/* WhatsApp flutuante mais discreto */
+.whatsapp-float { box-shadow: 0 10px 28px -8px rgba(18,140,70,.55); }
+
+/* entrada suave das seções (só com JS; respeita "reduzir movimento") */
+@media (prefers-reduced-motion: no-preference) {
+  .js .fx { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .js .fx.in { opacity: 1; transform: none; }
+}
+
+/* celular */
+@media (max-width: 900px) {
+  .hero-photo::before { display: none; }
+  .hero-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, transparent, var(--blue-800)); z-index: 1; }
+  .hero-photo figcaption { z-index: 2; top: 14px; bottom: auto; left: 14px; }
+  .hero-text { position: relative; margin-top: -56px; z-index: 2; }
+}
+@media (max-width: 640px) {
+  .hero-photo { aspect-ratio: 1 / 1; }
+  .hero-photo img { object-position: 60% 20%; }
+  .hero h1 { font-size: 2.15rem; }
+  .hero-kicker { margin-bottom: 12px; }
+  .hero-facts { margin-top: 28px; padding: 6px 16px; border-radius: var(--r); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+  .hero-facts div:last-child { border-bottom: 0; }
+  .hero-actions .btn { padding-block: 16px; }
+  .section { padding-block: 64px; }
+  .head-row h2 { font-size: 2rem; }
+  .svc { gap: 20px; }
+  .svc-col h3 { font-size: 1.45rem; }
+  .gallery-grid.works { gap: 10px; }
+  .work { border-radius: 10px; }
+  .band-sun-inner { flex-direction: column; align-items: flex-start; }
+  .band-sun p { flex: none; font-size: 1.05rem; }
+  .loja-list div { padding: 12px 0; }
+  .footer-call { font-size: 1.6rem; }
+}
+.link-arrow::after { content: "\2192"; margin-left: .35em; }
+@media (max-width: 640px) { .link-arrow { gap: 0; } .reviews-grid { scroll-padding-inline: 18px; } }
+@media (min-width: 901px) { .hero-actions { gap: 18px 28px; } }
+.link-arrow b { margin-right: .3em; }

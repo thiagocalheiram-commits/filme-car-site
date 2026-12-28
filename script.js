@@ -145,3 +145,14 @@ document.querySelectorAll('.work-video').forEach(work => {
   }
   sync();
 });
+
+/* Entrada suave de títulos e cartões ao rolar */
+(() => {
+  const els = document.querySelectorAll('.head-row, .svc-col, .review, .loja-photo, .loja-text, .faq-grid h2');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach((el, i) => { el.classList.add('fx'); el.style.transitionDelay = (el.matches('.svc-col, .review') ? (i % 4) * 70 : 0) + 'ms'; });
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
