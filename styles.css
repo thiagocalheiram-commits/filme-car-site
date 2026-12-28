@@ -436,3 +436,17 @@ a { color: inherit; }
 }
 .win-frame { inset: 10% 18% 24%; }
 .win-tag { right: auto; background: rgba(255,255,255,.9); padding: 4px 8px; border-radius: 3px; }
+
+/* Celular: áreas de toque com pelo menos 44px */
+@media (max-width: 640px) {
+  .link-arrow { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-bottom: 0; border-bottom: 0; background: linear-gradient(var(--sun), var(--sun)) 0 calc(100% - 8px) / 100% 2px no-repeat; }
+  .hero .link-arrow { background-image: linear-gradient(var(--sun), var(--sun)); }
+  .brand { min-height: 44px; }
+  .hero-facts a, .loja-list a, .loja-indique a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .seg-btn { min-height: 40px; padding-inline: 16px; }
+  .preset { min-height: 42px; }
+  .sim .swatch { width: 40px; height: 40px; }
+  .sim .seg-btn { min-height: 40px; }
+  .sim .preset { min-height: 42px; }
+}
+.win-tag { max-width: calc(100% - 20px); }
