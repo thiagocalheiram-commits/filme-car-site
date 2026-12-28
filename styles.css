@@ -407,3 +407,25 @@ a { color: inherit; }
   .hero-facts { grid-template-columns: auto auto auto; max-width: none; }
   .hero-facts .open-status { display: table; margin: 4px 0 0; }
 }
+
+/* Avaliações reais do Google */
+.reviews { margin-top: 88px; }
+.reviews-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.reviews-head h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--blue-800); }
+.reviews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.review { margin: 0; position: relative; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 22px; background: var(--blue-50); border-radius: 6px; border-top: 4px solid var(--blue-700); }
+.review::before { content: "\201C"; position: absolute; right: 16px; top: 2px; font: 800 4.5rem/1 Georgia, serif; color: var(--sun); }
+.review-stars { color: var(--sun-dark); letter-spacing: 2px; font-size: .95rem; }
+.review blockquote { font-size: 1.05rem; font-weight: 600; line-height: 1.45; color: var(--ink); flex: 1; }
+.review figcaption { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid #d3dfeb; }
+.review figcaption b { color: var(--blue-800); }
+.review figcaption span { font-size: .8rem; color: var(--ink-3); }
+.review:nth-child(2) { border-top-color: var(--sun); }
+.review:nth-child(4) { border-top-color: var(--sun); }
+@media (max-width: 1000px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .reviews { margin-top: 64px; }
+  .reviews-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -18px; padding-inline: 18px; scrollbar-width: none; }
+  .reviews-grid::-webkit-scrollbar { display: none; }
+  .review { flex: 0 0 82%; scroll-snap-align: start; }
+}
