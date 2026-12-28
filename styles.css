@@ -168,8 +168,6 @@ a { color: inherit; }
 .svc-col { display: flex; flex-direction: column; }
 .svc-img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--paper-2); margin-bottom: 24px; position: relative; }
 .svc-img img { width: 100%; height: 100%; object-fit: cover; }
-.svc-missing { display: grid; place-items: center; border: 2px dashed #cfccc3; background: repeating-linear-gradient(-45deg, #f7f6f2 0 12px, #f1efe9 12px 24px); }
-.svc-missing span { font-size: .85rem; font-weight: 600; color: var(--ink-3); text-align: center; max-width: 24ch; }
 .svc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #fff; }
 .svc-pair img { object-position: 50% 30%; }
 .svc-pair i { position: absolute; bottom: 10px; font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: #fff; padding: 3px 8px; border-radius: 2px; }
@@ -202,8 +200,6 @@ a { color: inherit; }
 .loja-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
 .loja-indique { margin-top: 28px; padding: 16px 18px; background: var(--paper-2); border-left: 4px solid var(--sun); font-size: .95rem; color: var(--ink-2); }
 .loja-indique a { font-weight: 700; color: var(--ink); text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 3px; margin-left: 4px; }
-.reviews-missing { margin-top: 72px; padding: 36px; border: 2px dashed #cfccc3; display: grid; gap: 4px; text-align: center; color: var(--ink-3); }
-.reviews-missing b { color: var(--ink-2); }
 
 /* Dúvidas */
 .faq-grid { display: grid; grid-template-columns: 4fr 8fr; gap: 64px; align-items: start; }
@@ -283,7 +279,6 @@ a { color: inherit; }
   .footer-top .btn { width: 100%; }
   .whatsapp-float { padding: 0; width: 56px; justify-content: center; }
   .whatsapp-float-label { display: none; }
-  .reviews-missing { margin-top: 48px; padding: 24px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
@@ -373,7 +368,6 @@ a { color: inherit; }
 .btn-line { border-color: var(--blue-800); color: var(--blue-800); }
 .btn-line:hover { background: var(--blue-800); }
 .loja-indique { background: var(--blue-50); }
-.reviews-missing { border-color: #c4d3e3; background: var(--blue-50); }
 
 /* dúvidas em azul clarinho */
 .section-soft { background: var(--blue-100); }
@@ -429,3 +423,16 @@ a { color: inherit; }
   .reviews-grid::-webkit-scrollbar { display: none; }
   .review { flex: 0 0 82%; scroll-snap-align: start; }
 }
+
+/* Casa e empresa: ilustração de janela com película (até ter uma foto real) */
+.svc-window { background: linear-gradient(180deg, #8ec5ee 0%, #cfe6f7 70%, #e9f3fb 100%); overflow: hidden; }
+.win-sun { position: absolute; width: 120px; height: 120px; right: 12%; top: 10%; border-radius: 50%; background: radial-gradient(circle, #fff6c4 0 30%, #ffd23f 31% 55%, rgba(255,210,63,0) 72%); }
+.win-frame { position: absolute; inset: 14% 16% 16%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; padding: 8px; background: #f4f3ef; border-radius: 3px; box-shadow: 0 14px 30px -14px rgba(17,32,58,.5); }
+.win-frame i { display: block; border-radius: 2px; background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 45%), rgba(120,180,225,.35); }
+.win-frame i:nth-child(-n+2) { background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%), rgba(17,32,58,.78); }
+.win-tag { position: absolute; left: 10px; bottom: 10px; right: 10px; font-size: .74rem; font-weight: 700; color: var(--blue-800); }
+@media (max-width: 900px) {
+  .work:first-child { grid-row: auto; aspect-ratio: 4 / 3; }
+}
+.win-frame { inset: 10% 18% 24%; }
+.win-tag { right: auto; background: rgba(255,255,255,.9); padding: 4px 8px; border-radius: 3px; }
