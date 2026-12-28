@@ -286,3 +286,124 @@ a { color: inherit; }
   .reviews-missing { margin-top: 48px; padding: 24px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* =========================================================
+   Azul da marca (o azul do fundo do logo e da porta da loja)
+   Alterna seções azuis, brancas e uma faixa amarela para dar ritmo.
+   ========================================================= */
+:root {
+  --blue-950: #0c1726;
+  --blue-900: #11203a;
+  --blue-800: #16283f;
+  --blue-700: #1f3a5a;
+  --blue-600: #2a5280;
+  --blue-400: #6f9ccc;
+  --blue-100: #e9f0f7;
+  --blue-50: #f3f7fb;
+  /* ferramentas e modal em azul-marinho em vez de grafite */
+  --navy-950: #0e1a2c;
+  --navy-900: #142439;
+  --navy-800: #1b2f49;
+  --navy-700: #26405f;
+  --text-muted: #9fb0c4;
+  --line: rgba(160,190,225,0.14);
+}
+
+/* topo azul */
+.hero { background: radial-gradient(120% 90% at 0% 0%, var(--blue-700) 0%, var(--blue-800) 45%, var(--blue-900) 100%); color: #fff; border-bottom: 0; }
+.hero-kicker { color: var(--blue-400); }
+.hero h1 { color: #fff; }
+.hero h1 .sun-word { color: var(--sun); }
+.hero-lead { color: #c8d6e6; }
+.hero .link-arrow { color: #fff; }
+.hero .link-arrow:hover { border-bottom-color: #fff; }
+.hero-facts { border-top-color: rgba(255,255,255,.16); }
+.hero-facts div + div { border-left-color: rgba(255,255,255,.16); }
+.hero-facts dt { color: var(--blue-400); }
+.hero-facts dd { color: #fff; }
+.hero-facts b { color: var(--sun); }
+.open-status.is-open { background: rgba(37,211,102,.16); color: #6fe39b; }
+.open-status.is-closed { background: rgba(255,255,255,.1); color: #c8d6e6; }
+.hero-photo { background: var(--blue-900); }
+.hero-photo::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--sun); z-index: 1; }
+
+/* header: barra azul fina em cima */
+.header { border-top: 4px solid var(--blue-700); }
+.brand-name { color: var(--blue-800); }
+.nav a:hover, .nav a.active { color: var(--blue-800); }
+.header-phone { border-color: var(--blue-800); color: var(--blue-800); }
+.header-phone:hover { background: var(--blue-800); }
+
+/* trabalhos em azul bem escuro */
+.section-ink { background: var(--blue-950); }
+.section-ink .head-row p { color: #9fb0c4; }
+.work { background: var(--blue-800); }
+
+/* serviços: números e cartões com borda azul ao passar */
+.section#servicos { background: linear-gradient(var(--paper) 0 60%, var(--blue-50) 60% 100%); }
+.svc-num { display: block; font-size: .85rem; font-weight: 800; color: var(--blue-600); letter-spacing: .06em; margin-bottom: 6px; }
+.svc-col { background: #fff; padding: 14px 14px 26px; border-radius: 6px; box-shadow: 0 1px 0 var(--rule), 0 18px 40px -28px rgba(17,32,58,.35); transition: transform .2s, box-shadow .2s; }
+.svc-col:hover { transform: translateY(-4px); box-shadow: 0 1px 0 var(--rule), 0 26px 50px -26px rgba(17,32,58,.45); }
+.svc-col h3, .svc-col .svc-list, .svc-col .link-arrow { margin-left: 8px; margin-right: 8px; }
+.svc-img { margin-bottom: 22px; }
+.svc-list { border-top-color: var(--blue-800); }
+
+/* faixa amarela do simulador */
+.band-sun { background: var(--sun); color: var(--ink); }
+.band-sun-inner { display: flex; align-items: center; gap: 28px; padding-block: 30px; flex-wrap: wrap; }
+.band-sun p { font-size: 1.15rem; flex: 1 1 320px; }
+.band-tints { display: flex; gap: 4px; }
+.band-tints i { width: 34px; height: 46px; border-radius: 3px; background: linear-gradient(160deg, rgba(255,255,255,.35), transparent 50%), rgba(12,23,38,var(--o)); box-shadow: inset 0 0 0 1px rgba(12,23,38,.25); }
+.band-sun .btn-ink { background: var(--blue-900); }
+.band-sun .btn-ink:hover { background: var(--blue-700); }
+
+/* ferramentas em azul-marinho */
+.section-tool { background: linear-gradient(180deg, var(--blue-900), var(--navy-950)); }
+.section-tool-2 { background: var(--navy-950); }
+
+/* loja: foto com bloco amarelo atrás, lista com títulos azuis */
+.loja-photo { overflow: visible; position: relative; }
+.loja-photo::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; background: var(--blue-700); border-radius: 4px; z-index: 0; }
+.loja-photo::after { content: ""; position: absolute; width: 90px; height: 90px; left: -18px; top: -18px; background: var(--sun); border-radius: 50%; z-index: 0; }
+.loja-photo img { position: relative; z-index: 1; border-radius: 4px; }
+.loja-list { border-top-color: var(--blue-800); }
+.loja-list dt { color: var(--blue-600); }
+.btn-ink { background: var(--blue-800); }
+.btn-ink:hover { background: var(--blue-700); }
+.btn-line { border-color: var(--blue-800); color: var(--blue-800); }
+.btn-line:hover { background: var(--blue-800); }
+.loja-indique { background: var(--blue-50); }
+.reviews-missing { border-color: #c4d3e3; background: var(--blue-50); }
+
+/* dúvidas em azul clarinho */
+.section-soft { background: var(--blue-100); }
+.faq { border-top-color: var(--blue-800); }
+.faq details { border-bottom-color: #c9d7e6; }
+.faq summary:hover { color: var(--blue-600); }
+.faq summary::after { color: var(--blue-600); }
+.faq-grid h2 { color: var(--blue-800); }
+
+/* títulos das seções claras em azul escuro */
+#servicos .head-row h2, .loja-text h2 { color: var(--blue-800); }
+
+/* rodapé azul */
+.footer { background: var(--blue-900); }
+.footer-top { border-bottom-color: rgba(255,255,255,.12); }
+.footer-call { color: #fff; }
+
+@media (max-width: 900px) {
+  .hero-photo::before { width: 100%; height: 5px; top: auto; bottom: 0; }
+  .section#servicos { background: var(--blue-50); }
+  .loja-photo::before { inset: 14px -10px -14px 14px; }
+  .loja-photo::after { width: 64px; height: 64px; left: -8px; top: -12px; }
+}
+@media (max-width: 640px) {
+  .hero-facts div, .hero-facts div + div { border-bottom-color: rgba(255,255,255,.14); }
+  .band-sun-inner { gap: 16px; padding-block: 26px; }
+  .band-sun .btn { width: 100%; }
+  .svc-col { padding: 10px 10px 22px; }
+}
+@media (min-width: 641px) {
+  .hero-facts { grid-template-columns: auto auto auto; max-width: none; }
+  .hero-facts .open-status { display: table; margin: 4px 0 0; }
+}
